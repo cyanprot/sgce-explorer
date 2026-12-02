@@ -34,10 +34,9 @@ export function TrialsCard({ trials, loading, error }: Props) {
           card. It lists other people's studies, from a public registry, and the
           list has to say so before the first row. */}
       <p className="text-[10px] mb-2.5 leading-snug" style={{ color: COLORS.textDim }}>
-        Registered studies matching SGCE / myoclonus-dystonia, pulled live from the public
-        registry. These are run by other institutions — this site has no affiliation with any of
-        them and does not recruit. Check each study's own record for eligibility and contact
-        details.
+        Registered studies that match SGCE or myoclonus-dystonia, pulled live from the public
+        registry. Other institutions run them. This site has no affiliation with any of them and
+        does not recruit. Check each study's own record for eligibility and contact details.
       </p>
 
       {loading && (

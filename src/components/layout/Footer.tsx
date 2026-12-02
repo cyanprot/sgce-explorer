@@ -20,7 +20,7 @@ export default function Footer() {
             <a href={ARCIVUS_ORIGIN} className="inline-block" aria-label="Arcivus home">
               <img src="/images/logo-white.svg" alt="Arcivus" className="h-10" />
             </a>
-            <p className="text-sm text-ash">Advancing AAV Gene Therapy</p>
+            <p className="text-sm text-ash">AAV gene therapy for rare neurological disease</p>
           </div>
 
           <div className="flex flex-col gap-md">

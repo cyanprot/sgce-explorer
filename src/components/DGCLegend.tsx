@@ -88,7 +88,7 @@ export function DGCLegend({ partners, showMutant }: DGCLegendProps) {
 
       {showMutant && (
         <div className="mt-2 border-t border-white/10 pt-1.5 text-red-400">
-          ε-SG: truncated — subcomplex disrupted
+          ε-SG is truncated, so the subcomplex is disrupted
         </div>
       )}
     </div>

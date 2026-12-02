@@ -116,7 +116,7 @@ export const LollipopMap = memo(function LollipopMap({
       </svg>
       <p className="sr-only">
         Scatter plot of all catalogued SGCE variants by residue position and clinical
-        significance. It is a visual summary only — every variant plotted here also appears in the
+        significance. It is a visual summary. Every variant plotted here also appears in the
         variant list below, which is keyboard-operable and screen-reader accessible.
       </p>
     </div>

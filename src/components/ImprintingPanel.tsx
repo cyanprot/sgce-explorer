@@ -93,7 +93,7 @@ export function ImprintingPanel() {
 
             {/* Consequence flow */}
             <line x1={20} y1={270} x2={480} y2={270} stroke={COLORS.panelBorder} strokeWidth={1} />
-            <text x={250} y={295} textAnchor="middle" fontSize={13} fill={COLORS.text} fontWeight={700}>Consequence — c.108dup</text>
+            <text x={250} y={295} textAnchor="middle" fontSize={13} fill={COLORS.text} fontWeight={700}>Consequence of c.108dup</text>
 
             {/* Paternal path */}
             <rect x={30} y={310} width={130} height={45} rx={6} fill={COLORS.active} opacity={0.1} stroke={COLORS.active} strokeWidth={1} />
@@ -122,7 +122,7 @@ export function ImprintingPanel() {
             <text x={405} y={402} textAnchor="middle" fontSize={8} fill={COLORS.silenced}>silent backup</text>
 
             <text x={250} y={445} textAnchor="middle" fontSize={11} fill={COLORS.warn} fontWeight={700}>
-              Not haploinsufficiency — COMPLETE loss of function
+              Not haploinsufficiency. This is a COMPLETE loss of function.
             </text>
             <text x={250} y={465} textAnchor="middle" fontSize={10} fill={COLORS.success}>
               Gene replacement therapy bypasses both: deliver functional cDNA via AAV
@@ -147,8 +147,8 @@ export function ImprintingPanel() {
             items={[
               "PEG10 and SGCE are adjacent and divergently transcribed, sharing a single CpG island that spans both promoters",
               "That island is the imprinting control region: maternal germline methylation is established during oogenesis and all imprinted expression in the cluster depends on it",
-              "Unlike H19/IGF2, no CTCF boundary has been demonstrated here — the domain shows no allele-specific repressive histone marks outside the ICR itself, suggesting a different silencing mechanism",
-              "Methylation maintained through somatic divisions by DNMT1",
+              "Unlike H19 and IGF2, no CTCF boundary has been shown here. The domain carries no allele-specific repressive histone marks outside the ICR itself, which points to a different silencing mechanism",
+              "DNMT1 maintains that methylation through somatic divisions",
               "Source: Monk et al., Genome Res 2008;18(8):1270-81 (PMID 18480470)",
             ]}
           />
@@ -157,20 +157,20 @@ export function ImprintingPanel() {
           <InfoCard
             title="Why this is NOT haploinsufficiency"
             items={[
-              "Most autosomal genes: 2 active copies → losing 1 = 50% expression",
-              "SGCE: imprinted → only 1 active copy (paternal) at baseline",
-              "Paternal copy: c.108dup → NMD → no protein",
-              "Maternal copy: silenced by methylation → no transcription",
-              "Result: 0/2 functional alleles = COMPLETE loss of function",
+              "Most autosomal genes have 2 active copies, so losing one leaves 50% expression",
+              "SGCE is imprinted, so there is only 1 active copy (the paternal one) at baseline",
+              "The paternal copy carries c.108dup, which triggers NMD, so it makes no protein",
+              "The maternal copy is silenced by methylation, so it is not transcribed",
+              "That leaves 0 of 2 functional alleles, which is a COMPLETE loss of function",
             ]}
           />
           <InfoCard
-            title="Therapeutic implication — design concept only"
+            title="Therapeutic implication (design concept only)"
             items={[
-              "Nothing below exists as a treatment. No gene-replacement therapy for DYT-SGCE has entered a clinical trial anywhere; this section describes what the biology would permit, not what is available.",
-              "Demethylation of maternal allele: theoretically possible but risky (affects PEG10 + other imprinted genes)",
-              "Gene replacement via AAV: deliver SGCE cDNA under neuron-specific promoter → bypass imprinting",
-              "AAV construct: ITR — Promoter — Kozak — SGCE cDNA (~1.3kb) — WPRE — polyA — ITR",
+              "Nothing below exists as a treatment. No gene-replacement therapy for DYT-SGCE has entered a clinical trial anywhere. This section describes what the biology would permit, not what is available.",
+              "Demethylating the maternal allele is possible in theory but risky, because it affects PEG10 and other imprinted genes",
+              "Gene replacement by AAV: deliver SGCE cDNA under a neuron-specific promoter, which bypasses imprinting",
+              "AAV construct, in order: ITR, promoter, Kozak, SGCE cDNA (~1.3kb), WPRE, polyA, ITR",
               "~1.3kb cDNA fits well within AAV packaging limit (~4.7kb)",
             ]}
           />

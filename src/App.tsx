@@ -108,7 +108,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.title = "Arcivus Explorer — SGCE ε-Sarcoglycan";
+    document.title = "Arcivus Explorer: SGCE ε-sarcoglycan";
   }, []);
 
   // Keep the active tab visible in the horizontally scrolling tab strip. On a
@@ -176,7 +176,7 @@ export default function App() {
               role="alert"
             >
               Variant <span className="font-mono font-bold">{unresolvedVariant}</span> was not found
-              in this catalog snapshot, so the index variant is shown instead — the panels below are
+              in this catalogue snapshot, so the index variant is shown instead. The panels below are
               NOT describing the variant you linked to. Try the{" "}
               <button
                 onClick={() => setTab("variants")}
@@ -217,7 +217,8 @@ export default function App() {
               </button>
             </div>
             <p className="text-xs mb-4" style={{ color: COLORS.textDim }}>
-              Interactive visualization — DYT-SGCE with maternal imprinting → complete loss of function
+              DYT-SGCE, step by step. Maternal imprinting leaves one expressed copy, and here it
+              is the mutated one, so the loss of function is complete.
             </p>
             <nav
               role="tablist"

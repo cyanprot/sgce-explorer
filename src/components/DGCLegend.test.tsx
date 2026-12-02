@@ -74,12 +74,12 @@ describe("DGCLegend", () => {
 
   it("shows disruption note in mutant mode", () => {
     render(<DGCLegend partners={allPartners} showMutant={true} />);
-    expect(screen.getByText(/subcomplex disrupted/i)).toBeInTheDocument();
+    expect(screen.getByText(/subcomplex is disrupted/i)).toBeInTheDocument();
   });
 
   it("does not show disruption note in WT mode", () => {
     render(<DGCLegend partners={allPartners} showMutant={false} />);
-    expect(screen.queryByText(/subcomplex disrupted/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/subcomplex is disrupted/i)).not.toBeInTheDocument();
   });
 
   it("renders title 'Sarcoglycan Subcomplex'", () => {

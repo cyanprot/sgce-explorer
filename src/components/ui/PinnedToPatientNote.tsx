@@ -25,7 +25,7 @@ export function PinnedToPatientNote({ what }: { what: string }) {
       role="note"
     >
       {what} follows the site author's own variant{" "}
-      <span className="font-mono">{MUTATION.cNotation}</span> ({MUTATION.notation}) — not your
+      <span className="font-mono">{MUTATION.cNotation}</span> ({MUTATION.notation}), not your
       selection. Your current selection{" "}
       <span className="font-mono">{selected.cNotation || selected.notation}</span> is shown in the
       Structure and Variants tabs.
