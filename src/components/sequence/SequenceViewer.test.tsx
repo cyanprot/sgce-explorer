@@ -17,6 +17,16 @@ describe("SequenceViewer", () => {
 
   // ── Rendering ──
 
+  // The legend held three domain labels plus the variant notation in a single
+  // nowrap flex row. At 375px that row needed 390px, so the notation was cut
+  // at the right edge ("p.Val37Serf"); at 320px it ran 90px past. Let it wrap.
+  it("lets the legend row wrap so the notation is never cut off", () => {
+    render(<SequenceViewer {...defaultProps} />);
+    const legend = screen.getByTestId("sequence-legend");
+    expect(legend.className).toContain("flex-wrap");
+    expect(legend).toHaveTextContent(MUTATION.notation);
+  });
+
   it("renders all 437 residue cells", () => {
     render(<SequenceViewer {...defaultProps} />);
     const firstCell = screen.getByTestId("residue-1");
