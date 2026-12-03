@@ -4,6 +4,26 @@ import { isPdbData } from "@/utils/isPdbData";
 const ALPHAFOLD_URL =
   "https://alphafold.ebi.ac.uk/files/AF-O43556-F1-model_v6.pdb";
 
+const LOCAL_PDB_URL = "/data/AF-O43556-F1.pdb";
+
+/**
+ * Minimal typing for the one build flag this hook reads. This repo's tsconfig
+ * pins `types` to ["vitest/globals"], so vite/client's ImportMeta augmentation
+ * is not in scope. The shapes below match vite/client exactly, so adding
+ * "vite/client" to tsconfig (or a src/vite-env.d.ts) later merges without
+ * conflict. The literal `import.meta.env.DEV` expression must be kept as is:
+ * Vite substitutes it at build time and Vitest rewrites it so `vi.stubEnv` can
+ * drive it. Any cast around it defeats both.
+ */
+declare global {
+  interface ImportMetaEnv {
+    DEV: boolean;
+  }
+  interface ImportMeta {
+    readonly env: ImportMetaEnv;
+  }
+}
+
 interface UseProteinDataResult {
   pdbData: string | null;
   loading: boolean;
@@ -12,8 +32,15 @@ interface UseProteinDataResult {
 }
 
 /**
- * Fetches AlphaFold predicted structure for SGCE (O43556).
- * Falls back to local file in data/ if fetch fails.
+ * Fetches the AlphaFold predicted structure for SGCE (O43556).
+ *
+ * In dev the local copy under public/data/ is tried first: `npm run fetch-pdb`
+ * puts it there, which makes the viewer start instantly and keeps working
+ * offline. Production skips that request. public/data/ is gitignored and never
+ * ships, so a deployed build could only ever get a 404 from it, costing every
+ * visitor a wasted round trip before the 3D viewer could start and logging a
+ * console error on each page load. Production goes straight to the AlphaFold
+ * CDN, which was always the path that actually served the structure.
  */
 export function useProteinData(): UseProteinDataResult {
   const [pdbData, setPdbData] = useState<string | null>(null);
@@ -35,21 +62,22 @@ export function useProteinData(): UseProteinDataResult {
 
     async function fetchPDB() {
       try {
-        // Try local file first
-        const localRes = await fetch("/data/AF-O43556-F1.pdb", {
-          signal: controller.signal,
-        }).catch(() => null);
+        // Dev only: see the note on the hook above.
+        if (import.meta.env.DEV) {
+          const localRes = await fetch(LOCAL_PDB_URL, {
+            signal: controller.signal,
+          }).catch(() => null);
 
-        if (localRes?.ok) {
-          const text = await localRes.text();
-          if (isPdbData(text)) {
-            setPdbData(text);
-            setLoading(false);
-            return;
+          if (localRes?.ok) {
+            const text = await localRes.text();
+            if (isPdbData(text)) {
+              setPdbData(text);
+              setLoading(false);
+              return;
+            }
           }
         }
 
-        // Fallback: fetch from AlphaFold
         const res = await fetch(ALPHAFOLD_URL, { signal: controller.signal });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const text = await res.text();
