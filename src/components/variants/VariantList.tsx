@@ -43,9 +43,15 @@ const VariantRow = memo(function VariantRow({
       {/* shrink-0, not flex-1. As the only flexible column in a row whose
           other columns are all shrink-0, the notation took the whole shortfall
           and rendered as "p.V..." at 375px. At its natural width the row wraps
-          instead, which it is already set up to do. */}
+          instead, which it is already set up to do.
+          The sm: width is fixed so the rows read as tidy columns, and it is
+          sized off the catalog rather than guessed: in JetBrains Mono at
+          text-sm a character is 8.4px, and the longest of the 607 notations is
+          24 chars (p.Cys258_Asp259delinsTer) at 202px. 128px (sm:w-32)
+          truncated the patient's own p.Val37SerfsTer32 (143px) plus 7 others;
+          208px clears all of them with no extra row wrapping at 1280px. */}
       <span
-        className="font-mono text-sm truncate min-w-0 max-w-full shrink-0 sm:w-32"
+        className="font-mono text-sm truncate min-w-0 max-w-full shrink-0 sm:w-52"
         style={{ color: COLORS.text }}
         title={v.notation}
       >
