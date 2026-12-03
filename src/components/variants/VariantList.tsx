@@ -40,8 +40,12 @@ const VariantRow = memo(function VariantRow({
       <span className="font-mono text-xs w-10 shrink-0" style={{ color: COLORS.textDim }}>
         {v.aaPosition}
       </span>
+      {/* shrink-0, not flex-1. As the only flexible column in a row whose
+          other columns are all shrink-0, the notation took the whole shortfall
+          and rendered as "p.V..." at 375px. At its natural width the row wraps
+          instead, which it is already set up to do. */}
       <span
-        className="font-mono text-sm truncate min-w-0 flex-1 sm:flex-none sm:w-32"
+        className="font-mono text-sm truncate min-w-0 max-w-full shrink-0 sm:w-32"
         style={{ color: COLORS.text }}
         title={v.notation}
       >

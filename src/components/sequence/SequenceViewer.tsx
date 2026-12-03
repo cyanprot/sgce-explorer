@@ -78,7 +78,14 @@ export function SequenceViewer({
   return (
     <div className="px-6 py-2">
       {/* Legend + mutation label */}
-      <div className="flex items-center gap-4 mb-1 text-[10px]" style={{ color: COLORS.textDim }}>
+      {/* Wraps on purpose. Three domain labels plus the notation need ~390px;
+          on a 375px phone the nowrap row pushed the notation past the right
+          edge, where the panel clipped it to "p.Val37Serf". */}
+      <div
+        data-testid="sequence-legend"
+        className="flex flex-wrap items-center gap-x-4 gap-y-1 mb-1 text-[10px]"
+        style={{ color: COLORS.textDim }}
+      >
         {Object.values(DOMAINS).map((d) => (
           <span key={d.label} className="flex items-center gap-1">
             <span

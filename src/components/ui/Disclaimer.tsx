@@ -55,7 +55,7 @@ export function Disclaimer() {
           <b style={{ color: COLORS.text }}>
             Nothing here is medical advice. Discuss your own result with a neurologist and a genetic
             counsellor
-          </b>{" "}
+          </b>
           . They can see clinical-grade evidence and your full history, which this page cannot.
         </li>
       </ul>

@@ -15,6 +15,20 @@ describe("VariantsPanel", () => {
     expect(screen.getAllByText("Pathogenic").length).toBeGreaterThan(0);
   });
 
+  // The notation was the only flexible column in the row (flex-1, basis 0)
+  // while consequence, significance and the patient star were all shrink-0,
+  // so it absorbed every pixel of shortfall. At 375px the patient's own row
+  // read "p.V...". Give it its natural width and let the row wrap instead.
+  it("does not let the notation column absorb the row's shortfall", () => {
+    render(<VariantsPanel />);
+    const list = screen.getByRole("list");
+    const patient = VARIANT_CATALOG.find((v) => v.isPatient)!;
+    const cell = within(list).getAllByText(patient.notation)[0];
+    expect(cell.className).not.toMatch(/(^|\s)flex-1(\s|$)/);
+    expect(cell.className).toContain("shrink-0");
+    expect(cell.className).toContain("max-w-full");
+  });
+
   it("selecting a variant row updates the store", () => {
     render(<VariantsPanel />);
     // Pick the first non-patient catalog entry and click its list row.
