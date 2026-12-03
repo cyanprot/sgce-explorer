@@ -54,6 +54,9 @@ export default function App() {
   }
   const headerRef = useRef<HTMLElement>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const tabStripRef = useRef<HTMLElement>(null);
+  const [canScrollTabsLeft, setCanScrollTabsLeft] = useState(false);
+  const [canScrollTabsRight, setCanScrollTabsRight] = useState(false);
   const variant = useVariantStore((s) => s.selected);
 
   // WAI-ARIA tabs: Left/Right/Home/End move focus + selection (automatic activation).
@@ -69,6 +72,35 @@ export default function App() {
     setTab(TABS[next].id);
     tabRefs.current[next]?.focus();
   };
+
+  // The tab strip scrolls horizontally and hides its scrollbar, so at 375px the
+  // last two tabs sat past a hard edge with nothing to say they existed
+  // (scrollWidth 495 against clientWidth 327). Same fade affordance
+  // SequenceViewer uses: track both edges, fade the one with content behind it.
+  const updateTabScrollIndicators = useCallback(() => {
+    const el = tabStripRef.current;
+    if (!el) return;
+    setCanScrollTabsLeft(el.scrollLeft > 0);
+    setCanScrollTabsRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 1);
+  }, []);
+
+  useEffect(() => {
+    const el = tabStripRef.current;
+    if (!el) return;
+    el.addEventListener("scroll", updateTabScrollIndicators);
+    updateTabScrollIndicators();
+    // A scroll listener alone goes stale when the viewport changes without a
+    // scroll: rotating the phone, or the web font landing and reflowing labels.
+    if (typeof ResizeObserver === "undefined") {
+      return () => el.removeEventListener("scroll", updateTabScrollIndicators);
+    }
+    const ro = new ResizeObserver(updateTabScrollIndicators);
+    ro.observe(el);
+    return () => {
+      el.removeEventListener("scroll", updateTabScrollIndicators);
+      ro.disconnect();
+    };
+  }, [updateTabScrollIndicators]);
 
   useLayoutEffect(() => {
     const el = headerRef.current;
@@ -220,33 +252,68 @@ export default function App() {
               DYT-SGCE, step by step. Maternal imprinting leaves one expressed copy, and here it
               is the mutated one, so the loss of function is complete.
             </p>
-            <nav
-              role="tablist"
-              aria-label="Explorer sections"
-              className="flex overflow-x-auto no-scrollbar"
-            >
-              {TABS.map((t, idx) => (
-                <button
-                  key={t.id}
-                  ref={(el) => { tabRefs.current[idx] = el; }}
-                  role="tab"
-                  aria-selected={tab === t.id}
-                  aria-controls={`tabpanel-${t.id}`}
-                  id={`tab-${t.id}`}
-                  tabIndex={tab === t.id ? 0 : -1}
-                  onClick={() => setTab(t.id)}
-                  onKeyDown={(e) => onTabKeyDown(e, idx)}
-                  className="px-3 sm:px-5 py-2.5 text-sm font-semibold cursor-pointer rounded-t-lg -mb-px transition-all whitespace-nowrap"
-                  style={{
-                    background: tab === t.id ? COLORS.panel : "transparent",
-                    color: tab === t.id ? COLORS.accent : COLORS.textDim,
-                    borderTop: tab === t.id ? `2px solid ${COLORS.accent}` : "2px solid transparent",
-                  }}
+            {/* `relative` wrapper only: the fades are absolutely positioned, so
+                they add no height and --app-header-h measures what it did before. */}
+            <div className="relative">
+              <nav
+                ref={tabStripRef}
+                role="tablist"
+                aria-label="Explorer sections"
+                className="flex overflow-x-auto no-scrollbar"
+              >
+                {TABS.map((t, idx) => (
+                  <button
+                    key={t.id}
+                    ref={(el) => { tabRefs.current[idx] = el; }}
+                    role="tab"
+                    aria-selected={tab === t.id}
+                    aria-controls={`tabpanel-${t.id}`}
+                    id={`tab-${t.id}`}
+                    tabIndex={tab === t.id ? 0 : -1}
+                    onClick={() => setTab(t.id)}
+                    onKeyDown={(e) => onTabKeyDown(e, idx)}
+                    className="px-3 sm:px-5 py-2.5 text-sm font-semibold cursor-pointer rounded-t-lg -mb-px transition-all whitespace-nowrap"
+                    style={{
+                      background: tab === t.id ? COLORS.panel : "transparent",
+                      color: tab === t.id ? COLORS.accent : COLORS.textDim,
+                      borderTop: tab === t.id ? `2px solid ${COLORS.accent}` : "2px solid transparent",
+                    }}
+                  >
+                    {t.label}
+                  </button>
+                ))}
+              </nav>
+              <div
+                data-testid="tab-scroll-indicator-left"
+                aria-hidden="true"
+                className={`absolute left-0 top-0 bottom-0 w-8 pointer-events-none transition-opacity ${
+                  canScrollTabsLeft ? "opacity-100" : "opacity-0"
+                }`}
+                style={{ background: `linear-gradient(to left, transparent, ${COLORS.bg})` }}
+              >
+                <span
+                  className="absolute left-0.5 top-1/2 -translate-y-1/2 text-[10px]"
+                  style={{ color: COLORS.textDim }}
                 >
-                  {t.label}
-                </button>
-              ))}
-            </nav>
+                  ←
+                </span>
+              </div>
+              <div
+                data-testid="tab-scroll-indicator-right"
+                aria-hidden="true"
+                className={`absolute right-0 top-0 bottom-0 w-8 pointer-events-none transition-opacity ${
+                  canScrollTabsRight ? "opacity-100" : "opacity-0"
+                }`}
+                style={{ background: `linear-gradient(to right, transparent, ${COLORS.bg})` }}
+              >
+                <span
+                  className="absolute right-0.5 top-1/2 -translate-y-1/2 text-[10px]"
+                  style={{ color: COLORS.textDim }}
+                >
+                  →
+                </span>
+              </div>
+            </div>
           </header>
 
           <section aria-label="Tab panels">
