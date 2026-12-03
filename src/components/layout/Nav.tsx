@@ -75,7 +75,7 @@ export default function Nav() {
             href={`${ARCIVUS_ORIGIN}/contact`}
             className="rounded-full border-2 border-action bg-action px-lg py-sm text-sm font-bold text-snow transition-colors hover:bg-action-hover hover:border-action-hover"
           >
-            Contact Us
+            Contact
           </a>
         </div>
 
@@ -134,7 +134,7 @@ export default function Nav() {
                 className="mt-md rounded-full border-2 border-action bg-action px-lg py-md text-center text-sm font-bold text-snow"
                 onClick={closeMenu}
               >
-                Contact Us
+                Contact
               </a>
             </div>
           </div>

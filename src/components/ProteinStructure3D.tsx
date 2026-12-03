@@ -408,7 +408,7 @@ export function ProteinStructure3D() {
                   : "") +
                 ((consequence.novelAaCount ?? 0) > 0
                   ? `, red region shows the ${consequence.novelAaCount} aberrant residues`
-                  : ", no aberrant residues — translation stops at the changed codon")
+                  : ", no aberrant residues: translation stops at the changed codon")
               : evidenceOnly
                 ? `3D protein structure: ${facts.classLabel.toLowerCase()} variant ${variant.notation}; the exact coding change is not in the source feed, so the wild-type structure is shown for reference only, with residue ${variant.aaPosition} highlighted`
                 : `3D protein structure: mutant ε-sarcoglycan, full-length ${consequence.mutantProteinLength} of ${PROTEIN_LENGTH} residues, changed residue ${variant.aaPosition} highlighted`
@@ -421,16 +421,16 @@ export function ProteinStructure3D() {
             <>
               <div className="font-bold mb-1" style={{ color: COLORS.danger }}>
                 {facts.truncated
-                  ? `Truncated — ${consequence.truncatedLength} aa`
+                  ? `Truncated: ${consequence.truncatedLength} aa`
                   : evidenceOnly
-                    ? `${facts.classLabel} — browse-only`
-                    : `Mutant — ${consequence.mutantProteinLength} aa`}
+                    ? `${facts.classLabel}: browse only`
+                    : `Mutant: ${consequence.mutantProteinLength} aa`}
               </div>
               <div style={{ color: COLORS.textDim }} className="leading-relaxed">
                 {facts.truncated ? (
                   <>
-                    {variant.cNotation || variant.notation} → {facts.classLabel.toLowerCase()} at residue{" "}
-                    {variant.aaPosition} → PTC at pos {consequence.ptcPosition}.
+                    {variant.cNotation || variant.notation} gives a {facts.classLabel.toLowerCase()} at
+                    residue {variant.aaPosition}, and a PTC at position {consequence.ptcPosition}.
                     {consequence.fractionOfWT !== null
                       ? ` ${(consequence.fractionOfWT * 100).toFixed(1)}% of WT.`
                       : ""}
@@ -438,21 +438,21 @@ export function ProteinStructure3D() {
                   </>
                 ) : (
                   <>
-                    {variant.cNotation || variant.notation} → {facts.classLabel.toLowerCase()} at residue{" "}
-                    {variant.aaPosition}. {facts.outcome}
+                    {variant.cNotation || variant.notation} gives a {facts.classLabel.toLowerCase()} at
+                    residue {variant.aaPosition}. {facts.outcome}
                   </>
                 )}
               </div>
               {/* The coordinates are always the wild-type AlphaFold model recoloured;
                   no mutant structure is predicted anywhere in this app. */}
               <div className="mt-1 text-[10px]" style={{ color: COLORS.textDim }}>
-                Positions mapped onto the wild-type AlphaFold model — the mutant conformation is
-                not modelled.
+                Positions are mapped onto the wild-type AlphaFold model. The mutant conformation
+                is not modelled.
               </div>
             </>
           ) : (
             <>
-              <div className="font-bold mb-1" style={{ color: COLORS.accent }}>Wild-type ε-Sarcoglycan — {PROTEIN_LENGTH} aa</div>
+              <div className="font-bold mb-1" style={{ color: COLORS.accent }}>Wild-type ε-sarcoglycan: {PROTEIN_LENGTH} aa</div>
               <div style={{ color: COLORS.textDim }} className="leading-relaxed">
                 Type I TM glycoprotein. DGC sarcoglycan subcomplex member.
                 <span style={{ color: COLORS.success }}> ● </span>Asn200 glycosylation
@@ -464,7 +464,7 @@ export function ProteinStructure3D() {
                   tail is effectively disordered in the model. */}
               <div className="mt-1 text-[10px]" style={{ color: COLORS.textDim }}>
                 AlphaFold prediction (AF-O43556-F1), not an experimental structure. Confidence
-                varies along the chain — the cytoplasmic tail (339-437) is low-confidence and its
+                varies along the chain. The cytoplasmic tail (339-437) is low-confidence, so its
                 shape should not be read as real.
               </div>
             </>

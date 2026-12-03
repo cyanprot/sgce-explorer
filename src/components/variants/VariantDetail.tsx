@@ -100,8 +100,8 @@ export function VariantDetail({ variant, onViewStructure, onReset }: VariantDeta
           <p>{facts.outcome}</p>
         ) : facts.truncated ? (
           <p>
-            Premature stop at codon <b style={{ color: COLORS.danger }}>{consequence.ptcPosition}</b> →
-            truncated product <b style={{ color: COLORS.text }}>{consequence.truncatedLength} aa</b>{" "}
+            A premature stop at codon <b style={{ color: COLORS.danger }}>{consequence.ptcPosition}</b> gives a
+            truncated product of <b style={{ color: COLORS.text }}>{consequence.truncatedLength} aa</b>{" "}
             ({consequence.fractionOfWT !== null ? (consequence.fractionOfWT * 100).toFixed(1) : "—"}% of WT).{" "}
             {consequence.nmdPredicted ? (
               <b style={{ color: COLORS.danger }}>NMD predicted</b>
@@ -119,7 +119,7 @@ export function VariantDetail({ variant, onViewStructure, onReset }: VariantDeta
         <p className="mt-1">
           SGCE is maternally imprinted: the <b style={{ color: COLORS.active }}>paternal</b> allele is the
           predominantly expressed one, so pathogenic variants are usually symptomatic only when paternally
-          inherited. Imprinting is not absolute — maternal transmission has reduced, not zero, penetrance
+          inherited. Imprinting is not absolute, and maternal transmission carries reduced penetrance rather than none
           (<a
             href="https://pubmed.ncbi.nlm.nih.gov/12444570/"
             target="_blank"

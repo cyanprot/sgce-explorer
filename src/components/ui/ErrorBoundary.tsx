@@ -48,8 +48,8 @@ export class ErrorBoundary extends React.Component<Props, State> {
           {this.props.label} could not be displayed
         </p>
         <p className="text-xs" style={{ color: COLORS.textDim }}>
-          Something in this panel failed to render. The rest of the page still works — try
-          selecting a different variant or reloading. Nothing shown elsewhere is affected.
+          Something in this panel failed to render. The rest of the page still works. Try a
+          different variant, or reload. Nothing shown elsewhere is affected.
         </p>
         <p className="mt-2 font-mono text-[10px]" style={{ color: COLORS.textDim }}>
           {this.state.error.message}

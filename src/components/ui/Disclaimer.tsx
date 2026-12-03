@@ -56,7 +56,7 @@ export function Disclaimer() {
             Nothing here is medical advice. Discuss your own result with a neurologist and a genetic
             counsellor
           </b>{" "}
-          — they can access clinical-grade evidence and your full history, which this page cannot.
+          . They can see clinical-grade evidence and your full history, which this page cannot.
         </li>
       </ul>
     </section>

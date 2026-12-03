@@ -77,14 +77,14 @@ describe("ProteinStructure3D", () => {
   it("shows WT overlay by default when data is loaded", () => {
     mockUseProteinData.mockReturnValue({ pdbData: "HEADER mock pdb", loading: false, error: null });
     render(<ProteinStructure3D />);
-    expect(screen.getByText(/Wild-type ε-Sarcoglycan — 437 aa/)).toBeInTheDocument();
+    expect(screen.getByText(/Wild-type ε-sarcoglycan: 437 aa/)).toBeInTheDocument();
   });
 
   it("switches to mutant overlay when clicking Mutant button", () => {
     mockUseProteinData.mockReturnValue({ pdbData: "HEADER mock pdb", loading: false, error: null });
     render(<ProteinStructure3D />);
     fireEvent.click(screen.getByText("Mutant (67 aa)"));
-    expect(screen.getByText(/Truncated — 67 aa/)).toBeInTheDocument();
+    expect(screen.getByText(/Truncated: 67 aa/)).toBeInTheDocument();
   });
 
   it("shows 15.3% in mutant overlay", () => {
@@ -98,9 +98,9 @@ describe("ProteinStructure3D", () => {
     mockUseProteinData.mockReturnValue({ pdbData: "HEADER mock pdb", loading: false, error: null });
     render(<ProteinStructure3D />);
     fireEvent.click(screen.getByText("Mutant (67 aa)"));
-    expect(screen.getByText(/Truncated — 67 aa/)).toBeInTheDocument();
+    expect(screen.getByText(/Truncated: 67 aa/)).toBeInTheDocument();
     fireEvent.click(screen.getByText("Wild-type (437 aa)"));
-    expect(screen.getByText(/Wild-type ε-Sarcoglycan — 437 aa/)).toBeInTheDocument();
+    expect(screen.getByText(/Wild-type ε-sarcoglycan: 437 aa/)).toBeInTheDocument();
   });
 
   it("domain bar labels use minimum 10px font", () => {
@@ -244,7 +244,7 @@ describe("ProteinStructure3D", () => {
     render(<ProteinStructure3D />);
     fireEvent.click(screen.getByText("DGC Complex"));
     fireEvent.click(screen.getByText("Mutant (67 aa)"));
-    expect(screen.getByText(/subcomplex disrupted/i)).toBeInTheDocument();
+    expect(screen.getByText(/subcomplex is disrupted/i)).toBeInTheDocument();
   });
 
   it("DGC loading: shows DGCLegend with loading states", () => {

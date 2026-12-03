@@ -372,19 +372,19 @@ export const NMD_SUB_STEPS: NMDSubStep[] = [
     id: "ptc-recognition",
     label: "PTC Recognition",
     detail:
-      "Ribosome encounters premature stop codon at position 68 in exon 3. Downstream exon-exon junctions still carry EJC complexes.",
+      "The ribosome meets a premature stop codon at position 68 in exon 3. Downstream exon-exon junctions still carry EJC complexes.",
   },
   {
     id: "upf1-recruitment",
     label: "UPF1 Recruitment",
     detail:
-      "Release factors eRF1/eRF3 recruit UPF1 to the ribosome. UPF1 interacts with downstream EJC-bound UPF2/UPF3B, confirming the PTC is premature.",
+      "Release factors eRF1 and eRF3 recruit UPF1 to the ribosome. UPF1 binds downstream EJC-bound UPF2 and UPF3B, which confirms the stop codon is premature.",
   },
   {
     id: "upf1-phosphorylation",
     label: "UPF1 Phosphorylation",
     detail:
-      "SMG1 kinase phosphorylates UPF1, triggering recruitment of SMG5/SMG6/SMG7 decay factors.",
+      "SMG1 kinase phosphorylates UPF1, which recruits the SMG5, SMG6 and SMG7 decay factors.",
   },
   {
     id: "mrna-degradation",
@@ -402,7 +402,7 @@ export const NARRATION_SCRIPTS: NarrationScript[] = [
   },
   {
     stepIndex: 1,
-    text: "SGCE is maternally imprinted. The maternal copy is silenced by DNA methylation. Only the paternal allele is expressed. Unfortunately, the paternal allele carries the c.108dup mutation.",
+    text: "SGCE is maternally imprinted. The maternal copy is silenced by DNA methylation. Only the paternal allele is expressed, and that allele carries the c.108dup mutation.",
   },
   {
     stepIndex: 2,
